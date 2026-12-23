@@ -475,7 +475,7 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "phone", label: "Phone number as shown (e.g. +44 20 1234 5678)", type: "string", max: 30 },
       { key: "email", label: "Email address", type: "string", format: "email", max: 120 },
       { key: "addressTitle", label: "Address heading (e.g. Office)", type: "string", max: 40 },
-      { key: "address", label: "Address lines", type: "string[]", max: 80 },
+      { key: "address", label: "Address lines (town and county only while the street address is hidden on Google Business Profile)", type: "string[]", max: 80 },
       { key: "hoursTitle", label: "Opening hours heading", type: "string", max: 40 },
       { key: "hours", label: "Opening hours lines", type: "string[]", max: 80 },
       {
@@ -750,7 +750,7 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "regions",
     label: "Areas we cover",
-    description: "The regions (columns on the Areas page). Regions outside London are fine, e.g. Berkshire & Buckinghamshire. The towns and districts inside each region are edited under Area pages.",
+    description: "The regions (columns on the Areas page, links in the footer and the Services menu). Since 23 December 2026 the service area is Slough, Windsor, Maidenhead, High Wycombe, Harrow, Wembley and Greenford; the five London regions are kept but switched off (Listed) on the SEO team's instruction. The towns inside each region are edited under Area pages.",
     file: "src/content/regions.json",
     mode: "list",
     titleField: "region",
@@ -758,6 +758,7 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "slug", type: "string", format: "slug", required: true },
       { key: "region", label: "Region name", type: "string", required: true, max: 60 },
       { key: "intro", label: "Intro line (Areas page)", type: "text", required: true, max: 400 },
+      { key: "listed", label: "Listed (shown in the footer, the Services menu and the Areas page; off = its district pages stay live but nothing links to the region)", type: "boolean" },
     ],
   },
   {

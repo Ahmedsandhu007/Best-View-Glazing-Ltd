@@ -1,32 +1,44 @@
 [
   {
+    "slug": "slough-windsor-maidenhead-high-wycombe",
+    "region": "Slough, Windsor, Maidenhead and High Wycombe",
+    "intro": "Our home patch. Slough is our base, so Langley, Cippenham, Burnham, Windsor, Eton, Maidenhead and High Wycombe are a short drive away.",
+    "listed": true
+  },
+  {
+    "slug": "harrow-wembley-greenford",
+    "region": "Harrow, Wembley and Greenford",
+    "intro": "Houses, flats and rented property in Harrow, Wembley and Greenford, a straight run from Slough along the M4 and A40.",
+    "listed": true
+  },
+  {
     "slug": "north-london",
     "region": "North London",
-    "intro": "Harrow, Wembley, Barnet, Finchley and Enfield. Window repairs North London customers book most often are hinges, handles and misted units."
+    "intro": "Harrow, Wembley, Barnet, Finchley and Enfield. Window repairs North London customers book most often are hinges, handles and misted units.",
+    "listed": false
   },
   {
     "slug": "west-london",
     "region": "West London",
-    "intro": "Ealing, Greenford, Acton, Chiswick, Hammersmith and Hounslow."
+    "intro": "Ealing, Greenford, Acton, Chiswick, Hammersmith and Hounslow.",
+    "listed": false
   },
   {
     "slug": "central-london",
     "region": "Central London",
-    "intro": "Westminster, Marylebone, Mayfair and Fitzrovia, including period sash windows in mansion blocks."
+    "intro": "Westminster, Marylebone, Mayfair and Fitzrovia, including period sash windows in mansion blocks.",
+    "listed": false
   },
   {
     "slug": "east-london",
     "region": "East London",
-    "intro": "Window repairs East London homes and businesses need, from Stratford and Hackney to Canary Wharf flats."
+    "intro": "Window repairs East London homes and businesses need, from Stratford and Hackney to Canary Wharf flats.",
+    "listed": false
   },
   {
     "slug": "south-london",
     "region": "South London",
-    "intro": "Wimbledon, Croydon, Bromley, Greenwich and Lewisham."
-  },
-  {
-    "slug": "slough-windsor-maidenhead-high-wycombe",
-    "region": "Slough, Windsor, Maidenhead and High Wycombe",
-    "intro": "Our home patch. Slough is our base, so Langley, Cippenham, Burnham, Windsor, Eton, Maidenhead and High Wycombe are a short drive away."
+    "intro": "Wimbledon, Croydon, Bromley, Greenwich and Lewisham.",
+    "listed": false
   }
 ]

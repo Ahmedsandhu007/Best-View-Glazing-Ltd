@@ -109,11 +109,7 @@ export function BlogMenu() {
           ))}
         </ul>
       </div>
-      ) : (
-        <p className="self-end text-sm text-muted lg:border-l lg:border-line lg:pl-8">
-          <Link href="/case-studies" className="font-heading font-semibold text-charcoal transition-colors hover:text-teal">Case studies</Link> are being added.
-        </p>
-      )}
+      ) : null}
     </div>
   );
 }

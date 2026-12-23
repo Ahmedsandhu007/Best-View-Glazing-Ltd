@@ -1,17 +1,17 @@
 {
   "services": {
     "eyebrow": "Our services",
-    "title": "Window & Door Repair Services in London",
-    "description": "Fourteen core services covering the mechanical, glazing and frame faults that affect windows and doors in London homes and commercial buildings. Choose a service to read what the repair involves, or go straight to the enquiry form.",
-    "coverageLine": "Available to residential and commercial customers across Greater London and the surrounding areas, including:"
+    "title": "Window & Door Repair Services in Slough",
+    "description": "Fourteen core services covering the mechanical, glazing and frame faults that affect windows and doors in homes and commercial buildings across Slough and nearby towns. Choose a service to read what the repair involves, or go straight to the enquiry form.",
+    "coverageLine": "Available to residential and commercial customers in Slough, Windsor, Maidenhead, High Wycombe, Harrow, Wembley and Greenford, including:"
   },
   "about": {
     "eyebrow": "About us",
     "title": "A repair business, not a replacement sales team",
-    "description": "Best View Glazing Ltd exists to keep the windows and doors London already has working properly, securely and for longer.",
+    "description": "Best View Glazing Ltd exists to keep the windows and doors Slough and the nearby towns already have working properly, securely and for longer.",
     "bodyTitle": "Who we are and how we work",
     "paragraphs": [
-      "We are a specialist window and door repair company operating across Greater London. Our work is focused on the faults that stop windows and doors doing their job: failed hinges, handles and locks, misted or broken sealed units, dropped sashes, perished seals and damaged frames.",
+      "We are a specialist window and door repair company based in Slough. Our work is focused on the faults that stop windows and doors doing their job: failed hinges, handles and locks, misted or broken sealed units, dropped sashes, perished seals and damaged frames.",
       "Because we repair rather than sell new windows, our advice starts from the assumption that what you already have can be put right. Most of the time it can. When it cannot, or when a repair would not be good value, we say so and explain why.",
       "We work for private homeowners and tenants, for landlords and letting agencies managing multiple properties, for property management companies responsible for blocks and estates, and for commercial occupiers including offices and retail businesses. Each type of customer has different needs around access, timing and paperwork, and we plan the work accordingly.",
       "Every enquiry comes through the website form, is reviewed by someone who understands window and door hardware, and is answered with a clear written quotation. It is a simple process and we keep it that way."
@@ -29,24 +29,24 @@
       },
       {
         "title": "Where we work",
-        "text": "Throughout Greater London, from Westminster and Camden to Croydon, Romford, Harrow and Richmond."
+        "text": "Slough, Windsor, Maidenhead, High Wycombe, Harrow, Wembley and Greenford."
       }
     ]
   },
   "areas": {
     "eyebrow": "Areas we cover",
-    "title": "Window & Door Repairs Throughout London",
-    "description": "We serve residential and commercial customers across Greater London. Every enquiry is handled by the same central team and the repair is carried out at your property, so the service is consistent whichever part of the capital you are in.",
-    "bodyTitle": "London-wide, not a single borough",
+    "title": "Window & Door Repairs in Slough, Windsor, Maidenhead and Nearby Towns",
+    "description": "We serve residential and commercial customers in Slough, Windsor, Maidenhead, High Wycombe, Harrow, Wembley and Greenford. Every enquiry is handled by the same team from our Slough base and the repair is carried out at your property.",
+    "bodyTitle": "One team, based in Slough",
     "paragraphs": [
-      "London’s housing and commercial stock varies enormously from one district to the next: Georgian and Victorian sash windows in the centre and inner suburbs, inter-war timber and steel casements further out, decades of uPVC replacements, and aluminium and tilt and turn systems in flats and offices. We repair all of them.",
-      "The districts listed below are those we are asked to attend most often. They are not an exhaustive list and we do not operate branch offices in them. If your property is anywhere within Greater London, please send an enquiry and we will confirm that we can help."
+      "The housing and commercial stock varies from one town to the next: Victorian and Edwardian sash windows in the older streets, inter-war timber and steel casements, decades of uPVC replacements, and aluminium and tilt and turn systems in flats and offices. We repair all of them.",
+      "The towns listed below are the ones we cover. We do not operate branch offices in them; every job is handled from Slough. If your property is in or close to one of these towns, send an enquiry and we will confirm that we can help."
     ]
   },
   "faqs": {
     "eyebrow": "FAQs",
     "title": "Frequently Asked Questions",
-    "description": "Straight answers to the questions customers ask most about window and door repairs in London. If yours is not here, include it in your enquiry and we will answer it with your quotation.",
+    "description": "Straight answers to the questions customers ask most about window and door repairs in Slough and nearby towns. If yours is not here, include it in your enquiry and we will answer it with your quotation.",
     "ctaTitle": "Still have a question?",
     "ctaDescription": "Send it with your enquiry and we will answer it alongside the repair information and quotation."
   },
@@ -67,7 +67,7 @@
   },
   "caseStudies": {
     "eyebrow": "Case studies",
-    "title": "Repairs we have carried out across London",
+    "title": "Repairs we have carried out in Slough and nearby towns",
     "description": "Examples of the windows and doors we are asked to put right, the faults behind them and what the repair involved. Every one kept the original frames.",
     "ctaTitle": "Have a similar problem?",
     "ctaDescription": "Tell us about the window or door and we will come back with the repair options and a clear quotation."

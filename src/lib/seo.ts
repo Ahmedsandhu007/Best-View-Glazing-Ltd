@@ -18,6 +18,27 @@ function areaServed() {
   ];
 }
 
+/**
+ * Postal address from the "Address lines" in Contact details. A line with a house number is the street, a UK postcode
+ * is the postcode, the remaining lines are town then county. Town and county alone are fine: the street address is
+ * hidden on Google Business Profile, so the website carries no more than the profile does.
+ */
+function postalAddress() {
+  const lines = (contact.address ?? []).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return null;
+  const postcode = lines.find((l) => /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(l));
+  const street = lines.filter((l) => l !== postcode && /\d/.test(l));
+  const [locality, region] = lines.filter((l) => l !== postcode && !street.includes(l));
+  return {
+    "@type": "PostalAddress",
+    ...(street.length ? { streetAddress: street.join(", ") } : {}),
+    ...(locality ? { addressLocality: locality } : {}),
+    ...(region ? { addressRegion: region } : {}),
+    ...(postcode ? { postalCode: postcode } : {}),
+    addressCountry: "GB",
+  };
+}
+
 const openingHours = ((contact as { openingHoursSchema?: string[] }).openingHoursSchema ?? []).map((s) => s.trim()).filter(Boolean);
 const sameAs = ((site as { sameAs?: string[] }).sameAs ?? []).map((s) => s.trim()).filter(Boolean);
 
@@ -38,7 +59,7 @@ export function organizationJsonLd() {
     // Contact details appear only when the business has entered them in the CMS.
     ...(contact.phone ? { telephone: contact.phone } : {}),
     ...(contact.email ? { email: contact.email } : {}),
-    ...(contact.address?.filter(Boolean).length ? { address: { "@type": "PostalAddress", streetAddress: contact.address.filter(Boolean).join(", ") } } : {}),
+    ...(postalAddress() ? { address: postalAddress() } : {}),
     ...(openingHours.length ? { openingHours } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     areaServed: areaServed(),

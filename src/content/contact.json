@@ -1,12 +1,10 @@
 {
   "detailsTitle": "Get in touch",
   "detailsIntro": "Message us on WhatsApp, call during opening hours, or send the enquiry form below with photographs of the window or door.",
-  "addressTitle": "Office",
+  "addressTitle": "Based in",
   "address": [
-    "Best View Glazing Ltd",
-    "124 Oatlands Drive",
     "Slough",
-    "SL1 3HT"
+    "Berkshire"
   ],
   "phone": "07876 071648",
   "whatsappNumber": "447876071648",
@@ -18,7 +16,7 @@
     "Monday to Sunday: 8am to 10pm"
   ],
   "mapTitle": "Where we are",
-  "mapQuery": "124 Oatlands Drive, Slough SL1 3HT",
+  "mapQuery": "Slough, Berkshire",
   "mapEmbedUrl": "",
   "showFloatingButton": true,
   "floatingLabel": "WhatsApp us",

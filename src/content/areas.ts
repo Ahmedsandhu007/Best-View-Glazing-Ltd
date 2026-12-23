@@ -2,7 +2,13 @@ import regionsData from "./regions.json";
 import areaPagesData from "./area-pages.json";
 
 /** A region on the Areas page, edited under "Areas we cover" in the CMS. */
-export type Region = { region: string; slug: string; intro: string };
+export type Region = {
+  region: string;
+  slug: string;
+  intro: string;
+  /** Off = not in the footer, the Services menu, the Areas page or the structured data; its district pages keep working. */
+  listed?: boolean;
+};
 
 export type AreaSection = {
   heading: string;
@@ -42,8 +48,10 @@ export type AreaGroup = Region & { areas: District[] };
 export const regions = regionsData as Region[];
 const districts = areaPagesData as District[];
 
-/** Regions with their districts (in the order of the Area pages list), the shape the Areas page and footer use. */
-export const areaGroups: AreaGroup[] = regions.map((r) => ({ ...r, areas: districts.filter((d) => d.regionSlug === r.slug) }));
+/** Listed regions with their districts (in the order of the Area pages list), the shape the Areas page, menu and footer use. */
+export const areaGroups: AreaGroup[] = regions
+  .filter((r) => r.listed !== false)
+  .map((r) => ({ ...r, areas: districts.filter((d) => d.regionSlug === r.slug) }));
 
 /** Every district, published or not, with its region (used for the redirect of unpublished addresses). */
 export const allAreas = districts.map((d) => {
