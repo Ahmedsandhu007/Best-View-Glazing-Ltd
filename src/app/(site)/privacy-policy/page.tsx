@@ -4,7 +4,7 @@ import { LegalDocument } from "@/components/LegalDocument";
 import { legal, pages, seo, site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: seo.privacy.title,
+  title: { absolute: seo.privacy.title },
   description: seo.privacy.description,
   alternates: { canonical: "/privacy-policy" },
 };

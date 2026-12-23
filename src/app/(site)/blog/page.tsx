@@ -4,14 +4,14 @@ import { BlogCard } from "@/components/BlogCard";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { posts } from "@/content/posts";
-import { pages, seo, site } from "@/content/site";
+import { pages, seo } from "@/content/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: seo.blog.title,
+  title: { absolute: seo.blog.title },
   description: seo.blog.description,
   alternates: { canonical: "/blog" },
-  openGraph: { title: `${seo.blog.title} | ${site.name}`, url: "/blog" },
+  openGraph: { title: seo.blog.title, url: "/blog" },
 };
 
 export default function BlogIndexPage() {

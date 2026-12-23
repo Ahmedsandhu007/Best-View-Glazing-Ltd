@@ -5,14 +5,14 @@ import { Testimonials } from "@/components/Testimonials";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { caseStudies, hasPlaceholderCaseStudies } from "@/content/case-studies";
-import { pages, sections, seo, site } from "@/content/site";
+import { pages, sections, seo } from "@/content/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: seo.caseStudies.title,
+  title: { absolute: seo.caseStudies.title },
   description: seo.caseStudies.description,
   alternates: { canonical: "/case-studies" },
-  openGraph: { title: `${seo.caseStudies.title} | ${site.name}`, url: "/case-studies" },
+  openGraph: { title: seo.caseStudies.title, url: "/case-studies" },
 };
 
 export default function CaseStudiesPage() {

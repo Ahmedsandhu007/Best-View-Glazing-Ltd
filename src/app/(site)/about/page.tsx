@@ -10,10 +10,10 @@ import { pages, seo, site } from "@/content/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: seo.about.title,
+  title: { absolute: seo.about.title },
   description: seo.about.description,
   alternates: { canonical: "/about" },
-  openGraph: { title: `${seo.about.title} | ${site.name}`, url: "/about" },
+  openGraph: { title: seo.about.title, url: "/about" },
 };
 
 export default function AboutPage() {

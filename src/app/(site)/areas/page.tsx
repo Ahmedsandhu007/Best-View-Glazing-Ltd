@@ -5,14 +5,14 @@ import { AreasWeCover } from "@/components/AreasWeCover";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { images } from "@/content/images";
-import { pages, seo, site } from "@/content/site";
+import { pages, seo } from "@/content/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: seo.areas.title,
+  title: { absolute: seo.areas.title },
   description: seo.areas.description,
   alternates: { canonical: "/areas" },
-  openGraph: { title: `${seo.areas.title} | ${site.name}`, url: "/areas" },
+  openGraph: { title: seo.areas.title, url: "/areas" },
 };
 
 export default function AreasPage() {

@@ -58,7 +58,7 @@ List order is site order: the Move up and Move down arrows change what visitors 
 
 **Page titles and meta descriptions** live in `SEO titles & descriptions`, one pair per page. Service pages take their SEO title from each entry in `Services`; blog articles have their own SEO fields at the bottom of each entry.
 
-- The site adds ` | Best View Glazing Ltd` after every title except the home page's, so write titles without the company name. Aim for 50 to 60 characters before the suffix.
+- Titles are used exactly as written on every page (since 23 Dec 2026 nothing is added after them), so include ` | Best View Glazing` yourself where you want it. Keep titles to 60 characters and descriptions to 155.
 - Meta descriptions: 140 to 160 characters, a plain sentence with the service and the area in it.
 - `Site keywords` feed the keywords meta tag only. Keep the list short and honest.
 

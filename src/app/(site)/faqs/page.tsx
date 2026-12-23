@@ -8,10 +8,10 @@ import { pages, seo, site } from "@/content/site";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: seo.faqs.title,
+  title: { absolute: seo.faqs.title },
   description: seo.faqs.description,
   alternates: { canonical: "/faqs" },
-  openGraph: { title: `${seo.faqs.title} | ${site.name}`, url: "/faqs" },
+  openGraph: { title: seo.faqs.title, url: "/faqs" },
 };
 
 export default function FaqsPage() {

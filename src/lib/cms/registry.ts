@@ -598,11 +598,11 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "seo",
     label: "SEO titles & descriptions",
-    description: 'Search-engine title and meta description for each page. " | Best View Glazing Ltd" is added after every title automatically, except the home page.',
+    description: "Search-engine title and meta description for each page. Titles are used exactly as written: add \" | Best View Glazing\" yourself where you want it. Keep titles to 60 characters and descriptions to 155.",
     file: "src/content/seo.json",
     mode: "object",
     fields: [
-      { key: "home", label: "Home page (full title, no suffix added)", type: "object", required: true, fields: seoFields },
+      { key: "home", label: "Home page", type: "object", required: true, fields: seoFields },
       { key: "services", label: "Services page", type: "object", required: true, fields: seoFields },
       { key: "about", label: "About page", type: "object", required: true, fields: seoFields },
       { key: "areas", label: "Areas page", type: "object", required: true, fields: seoFields },

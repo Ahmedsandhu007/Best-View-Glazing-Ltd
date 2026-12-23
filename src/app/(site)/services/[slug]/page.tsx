@@ -32,10 +32,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     service.seoDescription?.trim() ||
     `${service.summary} Residential and commercial ${service.title.toLowerCase()} across ${site.region}. Request a free quotation.`;
   return {
-    title: service.seoTitle,
+    title: { absolute: service.seoTitle },
     description,
     alternates: { canonical: path },
-    openGraph: { title: `${service.seoTitle} | ${site.name}`, url: path, images: [{ url: service.image, alt: service.imageAlt }] },
+    openGraph: { title: service.seoTitle, url: path, images: [{ url: service.image, alt: service.imageAlt }] },
   };
 }
 

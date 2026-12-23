@@ -23,13 +23,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const post = findPost(slug);
   if (!post) return {};
-  const title = post.seoTitle?.trim() || post.title;
+  const seoTitle = post.seoTitle?.trim();
+  const title = seoTitle || post.title;
   const description = post.seoDescription?.trim() || post.excerpt;
   return {
-    title,
+    title: seoTitle ? { absolute: seoTitle } : title,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: "article", title: `${title} | ${site.name}`, description, url: `/blog/${post.slug}`, images: [{ url: post.image, alt: post.imageAlt }] },
+    openGraph: { type: "article", title: seoTitle || `${title} | ${site.name}`, description, url: `/blog/${post.slug}`, images: [{ url: post.image, alt: post.imageAlt }] },
   };
 }
 

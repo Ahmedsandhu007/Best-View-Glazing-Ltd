@@ -27,15 +27,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const area = findArea(slug);
   if (!area) return {};
   const path = `/areas/${area.slug}`;
-  const title = area.seoTitle?.trim() || `Window & Door Repairs ${area.name}`;
+  const seoTitle = area.seoTitle?.trim();
+  const title = seoTitle || `Window & Door Repairs ${area.name}`;
   const description =
     area.seoDescription?.trim() ||
     `uPVC, aluminium, timber and sash window repairs, double glazing, locks, hinges and door repairs in ${area.name}, ${area.region}. Residential and commercial. Request a free quote.`;
   return {
-    title,
+    title: seoTitle ? { absolute: seoTitle } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: `${title} | ${site.name}`, url: path, ...(area.image ? { images: [{ url: area.image, alt: area.imageAlt ?? "" }] } : {}) },
+    openGraph: { title: seoTitle || `${title} | ${site.name}`, url: path, ...(area.image ? { images: [{ url: area.image, alt: area.imageAlt ?? "" }] } : {}) },
   };
 }
 

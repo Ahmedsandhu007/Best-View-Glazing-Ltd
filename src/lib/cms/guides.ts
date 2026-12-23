@@ -83,7 +83,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "seo",
     title: "SEO: how each page looks in Google",
     steps: [
-      "SEO title: the blue link. \" | Best View Glazing Ltd\" is added automatically, except on the home page.",
+      "SEO title: the blue link, used exactly as written (nothing is added). Keep it to 60 characters.",
       "Meta description: the grey text under it. It is also the text shown when the page is shared.",
       "Service pages use the SEO title inside each Services entry.",
     ],

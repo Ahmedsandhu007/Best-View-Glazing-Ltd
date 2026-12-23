@@ -9,7 +9,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 import { pages, seo, site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: seo.services.title,
+  title: { absolute: seo.services.title },
   description: seo.services.description,
   alternates: { canonical: "/services" },
   openGraph: { title: seo.services.title, url: "/services" },

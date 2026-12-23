@@ -3,14 +3,14 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { ContactDetails } from "@/components/ContactDetails";
 import { QuoteSection } from "@/components/QuoteSection";
 import { JsonLd } from "@/components/JsonLd";
-import { pages, seo, site } from "@/content/site";
+import { pages, seo } from "@/content/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: seo.contact.title,
+  title: { absolute: seo.contact.title },
   description: seo.contact.description,
   alternates: { canonical: "/contact" },
-  openGraph: { title: `${seo.contact.title} | ${site.name}`, url: "/contact" },
+  openGraph: { title: seo.contact.title, url: "/contact" },
 };
 
 export default function ContactPage() {
