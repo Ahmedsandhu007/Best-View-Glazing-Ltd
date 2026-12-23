@@ -1,7 +1,15 @@
 import servicesData from "./services.json";
 import formData from "./form.json";
 
-export type ServiceSection = { heading: string; paragraphs: string[]; image?: string; imageAlt?: string; imageSide?: "right" | "left" };
+export type ServiceSection = {
+  heading: string;
+  paragraphs: string[];
+  image?: string;
+  imageAlt?: string;
+  imageSide?: "right" | "left";
+  /** Show this section after the questions and answers (a closing call to action). */
+  afterFaqs?: boolean;
+};
 export type TitledPoint = { title: string; text: string };
 /** "default" follows the site-wide switch under Service page blocks; "on" / "off" override it for this service. */
 export type ServiceBlockMode = "default" | "on" | "off";
@@ -20,6 +28,8 @@ export type Service = {
   title: string;
   /** Page heading; empty = "<title> in <service area>". */
   h1?: string;
+  /** Paragraphs under the H1 (links allowed); empty = the summary. */
+  intro?: string[];
   /** Short name used in the enquiry form select. */
   formLabel: string;
   /** One-line summary for cards and metadata. */

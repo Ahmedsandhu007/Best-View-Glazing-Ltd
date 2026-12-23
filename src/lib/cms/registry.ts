@@ -655,7 +655,8 @@ const defs: Omit<Collection, "validate">[] = [
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
       { key: "title", label: "Card title (home page and services list)", type: "string", required: true, max: 80 },
-      { key: "h1", label: "H1 on the service page (empty = card title + the service area)", type: "string", max: 120 },
+      { key: "h1", label: "H1 on the service page (empty = card title + the service area)", type: "string", max: 160 },
+      { key: "intro", label: "Paragraphs under the H1 (one per line; links allowed; empty = the summary)", type: "string[]", max: 600 },
       { key: "summary", label: "Summary (card text and banner intro)", type: "text", required: true, max: 220 },
       { key: "image", label: "Card photo", type: "string", format: "image", required: true },
       { key: "imageAlt", label: "Card photo description (alt text)", type: "string", required: true, max: 200 },
@@ -667,10 +668,11 @@ const defs: Omit<Collection, "validate">[] = [
         itemLabel: "Section",
         fields: [
           { key: "heading", label: "Heading (H2)", type: "string", required: true, max: 140 },
-          { key: "paragraphs", label: "Paragraphs (one block per paragraph)", type: "string[]", required: true, max: 1500, longText: true },
+          { key: "paragraphs", label: "Body (one block per line: a paragraph, \"### Sub-heading\", \"- bullet\", \"1. step\", or a table row \"| a | b |\"; links allowed)", type: "string[]", required: true, max: 1500, longText: true },
           { key: "image", label: "Photo (optional)", type: "string", format: "image" },
           { key: "imageAlt", label: "Photo description (alt text)", type: "string", max: 200 },
           { key: "imageSide", label: "Photo side at desktop width", type: "string", enum: ["right", "left"] },
+          { key: "afterFaqs", label: "Show this section after the questions (closing call to action)", type: "boolean" },
         ],
       },
       { key: "faults", label: "Common faults we repair (one per line; empty = block hidden)", type: "string[]", max: 120 },

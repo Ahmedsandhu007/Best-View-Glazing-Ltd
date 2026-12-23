@@ -72,11 +72,32 @@ export function parseImageLine(block: string): { alt: string; src: string } | nu
   return src ? { alt: m[1], src } : null;
 }
 
-/** Render CMS long text: "## …" = heading, consecutive "- …" = bullet list, image lines, else paragraph. */
+const NUMBERED = /^\d+\.\s+/;
+const TABLE_ROW = /^\|.*\|$/;
+const TABLE_RULE = /^\|(\s*:?-+:?\s*\|)+$/;
+
+function splitRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
+}
+
+/**
+ * Render CMS long text, one block per item: "## …" = heading, "### …" = sub-heading, consecutive "- …" = bullet
+ * list, consecutive "1. …" = numbered list, consecutive "| a | b |" rows = table (first row = header), image lines,
+ * else a paragraph. Inline **bold**, *italic* and [links](…) work everywhere.
+ */
 export function ArticleBody({ blocks }: { blocks: string[] }) {
   const out: React.ReactNode[] = [];
   for (let i = 0; i < blocks.length; ) {
-    const block = blocks[i];
+    const block = blocks[i].trim();
+    if (!block) {
+      i++;
+      continue;
+    }
     const image = parseImageLine(block);
     if (image) {
       out.push(
@@ -95,10 +116,17 @@ export function ArticleBody({ blocks }: { blocks: string[] }) {
         </h2>,
       );
       i++;
+    } else if (block.startsWith("### ")) {
+      out.push(
+        <h3 key={out.length} className="mt-8 font-heading text-[1.125rem] font-semibold text-charcoal">
+          <RichInline text={block.slice(4)} />
+        </h3>,
+      );
+      i++;
     } else if (block.startsWith("- ")) {
       const items: string[] = [];
-      while (i < blocks.length && blocks[i].startsWith("- ")) {
-        items.push(blocks[i].slice(2));
+      while (i < blocks.length && blocks[i].trim().startsWith("- ")) {
+        items.push(blocks[i].trim().slice(2));
         i++;
       }
       out.push(
@@ -112,6 +140,59 @@ export function ArticleBody({ blocks }: { blocks: string[] }) {
             </li>
           ))}
         </ul>,
+      );
+    } else if (NUMBERED.test(block)) {
+      const items: string[] = [];
+      while (i < blocks.length && NUMBERED.test(blocks[i].trim())) {
+        items.push(blocks[i].trim().replace(NUMBERED, ""));
+        i++;
+      }
+      out.push(
+        <ol key={out.length} className="mt-5 space-y-3">
+          {items.map((it, j) => (
+            <li key={j} className="flex items-start gap-3 text-ink">
+              <span className="w-6 shrink-0 font-heading font-bold tabular-nums text-teal">{j + 1}.</span>
+              <span>
+                <RichInline text={it} />
+              </span>
+            </li>
+          ))}
+        </ol>,
+      );
+    } else if (TABLE_ROW.test(block)) {
+      const rows: string[][] = [];
+      while (i < blocks.length && TABLE_ROW.test(blocks[i].trim())) {
+        if (!TABLE_RULE.test(blocks[i].trim())) rows.push(splitRow(blocks[i]));
+        i++;
+      }
+      const [head, ...body] = rows;
+      out.push(
+        <div key={out.length} className="mt-6 overflow-x-auto">
+          <table className="w-full min-w-[32rem] border-collapse text-left text-[0.9375rem]">
+            {head ? (
+              <thead>
+                <tr className="border-b-2 border-charcoal">
+                  {head.map((c, j) => (
+                    <th key={j} scope="col" className="py-2.5 pr-4 font-heading font-semibold text-charcoal">
+                      <RichInline text={c} />
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+            ) : null}
+            <tbody className="divide-y divide-line">
+              {body.map((r, j) => (
+                <tr key={j}>
+                  {r.map((c, k) => (
+                    <td key={k} className="py-3 pr-4 align-top text-ink">
+                      <RichInline text={c} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
       );
     } else {
       out.push(

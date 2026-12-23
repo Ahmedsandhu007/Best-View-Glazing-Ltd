@@ -10,6 +10,34 @@ import { sections, site } from "@/content/site";
 
 type FaqItem = Pick<Faq, "question" | "answer"> & { slug?: string };
 
+/** An answer is one or more lines; consecutive "- " lines become a bullet list. Links and bold work inline. */
+function FaqAnswer({ text }: { text: string }) {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < lines.length; ) {
+    if (lines[i].startsWith("- ")) {
+      const items: string[] = [];
+      while (i < lines.length && lines[i].startsWith("- ")) items.push(lines[i++].slice(2));
+      out.push(
+        <ul key={out.length} className="mt-3 list-disc space-y-1.5 pl-5 first:mt-0">
+          {items.map((it, j) => (
+            <li key={j}>
+              <RichInline text={it} />
+            </li>
+          ))}
+        </ul>,
+      );
+    } else {
+      out.push(
+        <p key={out.length} className="mt-3 first:mt-0">
+          <RichInline text={lines[i++]} />
+        </p>,
+      );
+    }
+  }
+  return <>{out}</>;
+}
+
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const prefix = useId();
   const [openItems, setOpenItems] = useState<Set<number>>(() => new Set());
@@ -73,9 +101,9 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               className={`grid transition-[grid-template-rows] duration-200 ease-out ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden">
-                <p className="pb-6 pr-2 text-[0.9375rem] leading-relaxed text-muted sm:pr-12">
-                  <RichInline text={faq.answer} />
-                </p>
+                <div className="pb-6 pr-2 text-[0.9375rem] leading-relaxed text-muted sm:pr-12">
+                  <FaqAnswer text={faq.answer} />
+                </div>
               </div>
             </div>
           </div>
