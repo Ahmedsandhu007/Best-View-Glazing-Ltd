@@ -35,12 +35,134 @@
   },
   "areas": {
     "eyebrow": "Areas we cover",
-    "title": "Window & Door Repairs in Slough, Windsor, Maidenhead and Nearby Towns",
-    "description": "We serve residential and commercial customers in Slough, Windsor, Maidenhead, High Wycombe, Harrow, Wembley and Greenford. Every enquiry is handled by the same team from our Slough base and the repair is carried out at your property.",
-    "bodyTitle": "One team, based in Slough",
-    "paragraphs": [
-      "The housing and commercial stock varies from one town to the next: Victorian and Edwardian sash windows in the older streets, inter-war timber and steel casements, decades of uPVC replacements, and aluminium and tilt and turn systems in flats and offices. We repair all of them.",
-      "The towns listed below are the ones we cover. We do not operate branch offices in them; every job is handled from Slough. If your property is in or close to one of these towns, send an enquiry and we will confirm that we can help."
+    "title": "Areas We Cover From Slough",
+    "description": "Best View Glazing repairs windows and doors in Slough, Windsor, Maidenhead, High Wycombe, Harrow, Wembley and Greenford. Everything is run from one base in Slough. There are no branch offices, so every enquiry is handled in one place and the repair is done at your property.",
+    "intro": [
+      "Find your town below, or send your postcode to [07876 071648](https://wa.me/447876071648) on WhatsApp to check."
+    ],
+    "sections": [
+      {
+        "heading": "Towns and Postcodes at a Glance",
+        "paragraphs": [
+          "| Town | Main postcodes | Worth checking on homes here |",
+          "| Slough | SL1, SL2, SL3 | Dropped uPVC windows, misted glass, door locks |",
+          "| Windsor | SL4 | Sash windows, timber frames, draughts |",
+          "| Maidenhead | SL6 | Misted glass, worn hinges, patio door locks |",
+          "| High Wycombe | HP11, HP12, HP13 | Draughty seals, stiff hinges, broken handles |",
+          "| Harrow | HA1, HA2, HA3 | Older uPVC, bay windows, misted glass |",
+          "| Wembley | HA0, HA9 | Tilt and turn windows in flats, rental repairs |",
+          "| Greenford | UB6 | Worn hinges, door locks, failed seals |",
+          "Is your postcode close to one of these but not on the list? Ask anyway. Being just over the line is not always a no."
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageSide": "right",
+        "afterFaqs": false,
+        "anchor": ""
+      },
+      {
+        "heading": "Berkshire and Buckinghamshire",
+        "paragraphs": [
+          "### Slough",
+          "Slough is home, so this is the shortest trip of all. Langley and Cippenham are covered too. On uPVC windows, the parts that move wear out long before the frames do, which is why a dropped sash or a tired handle is no reason to buy new windows. Start with our [uPVC window repairs](/services/upvc-window-repairs) page if yours will not shut.",
+          "### Windsor",
+          "Windsor has many period homes, and some streets sit inside conservation areas. Keeping the original window is often the simplest route there. If your home is listed or in a conservation area, ask the Royal Borough before you change how a window looks. Sticking sashes, broken cords and rattles are covered on our [sash window repairs](/services/sash-window-repairs) page.",
+          "### Maidenhead",
+          "You will find riverside homes, Victorian streets and newer flats here. Large panes are common in modern homes, and when the seal inside a unit fails the glass turns cloudy. Usually only the glass has to change, not the frame. See [double glazing repairs](/services/double-glazing-repairs) for how that works.",
+          "### High Wycombe",
+          "The town sits in a valley with houses climbing both sides, and homes higher up can catch more wind. A small gap that nobody notices in a sheltered street can whistle all night on a hill. Worn rubber is a common reason, and [window seal replacement](/services/window-seal-replacement) deals with it."
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageSide": "right",
+        "afterFaqs": false,
+        "anchor": "slough-windsor-maidenhead-high-wycombe"
+      },
+      {
+        "heading": "Harrow, Wembley and Greenford",
+        "paragraphs": [
+          "### Harrow",
+          "Between the wars, Harrow filled with semi detached homes, and bay windows are a feature of many of them. Bays have several opening sashes side by side, so when one hinge goes the others may not be far behind. It can make sense to have the whole bay checked in one visit. Our [window hinge replacement](/services/window-hinge-replacement) page shows the signs to look for.",
+          "### Wembley",
+          "New blocks have changed the area around the stadium, and tilt and turn windows are common in modern flats. When one jams in the tilt position, do not force the handle. In a flat, check your lease or ask the managing agent first, because the window may be the freeholder’s job. Then see [tilt and turn window repairs](/services/tilt-and-turn-window-repairs).",
+          "### Greenford",
+          "Got a front or back door that needs lifting before it will lock? Deal with it early, as a failed lock can leave you stuck outside. That repair sits under [door lock and handle repairs](/services/door-lock-and-handle-repairs). Windows in Greenford are covered in the same way as in every other town here."
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageSide": "right",
+        "afterFaqs": false,
+        "anchor": "harrow-wembley-greenford"
+      },
+      {
+        "heading": "Double Glazing in Slough: Repair Before You Replace",
+        "paragraphs": [
+          "People searching for double glazing in Slough are often shown quotes for brand new windows. You may not need them. If the frame is sound, a cloudy pane, a loose handle or a dropped sash can be repaired by itself.",
+          "Repairs are what we do, not full sets of new windows. So if a repair is not worth your money, you will be told that before you spend anything."
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageSide": "right",
+        "afterFaqs": false,
+        "anchor": ""
+      },
+      {
+        "heading": "How to Check We Can Reach You",
+        "paragraphs": [
+          "1. **Send your postcode.** Use WhatsApp, a call or the online form.",
+          "2. **Add a photo or short video.** Show the whole window or door first, then the faulty part.",
+          "3. **Say if it is urgent.** Tell us straight away about broken glass or a door that will not lock.",
+          "4. **Get your answer and a price.** Simple hardware jobs can often be priced from photos. Glass has to be measured.",
+          "Same-day callouts are available, 8am to 10pm, seven days a week. The earlier you get in touch, the better the chance of a visit that day."
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageSide": "right",
+        "afterFaqs": false,
+        "anchor": ""
+      },
+      {
+        "heading": "What Stays the Same in Every Town",
+        "paragraphs": [
+          "Distance does not change the service. You get a written price before work starts, a 12-month guarantee on parts and labour, and an owner with over 10 years of repair experience behind the job.",
+          "Shops, offices and landlords are covered as well as homes. For business premises, see [commercial window repairs](/services/commercial-window-repairs). For the full list of what we fix, go to [all repair services](/services)."
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageSide": "right",
+        "afterFaqs": false,
+        "anchor": ""
+      },
+      {
+        "heading": "Send Your Postcode",
+        "paragraphs": [
+          "Tell us the town, the postcode and what has gone wrong. Call or WhatsApp [07876 071648](tel:+447876071648), or [request a free quote](/contact) online."
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageSide": "right",
+        "afterFaqs": true,
+        "anchor": ""
+      }
+    ],
+    "faqsHeading": "Questions About Our Service Area",
+    "faqs": [
+      {
+        "question": "Do you have an office in my town?",
+        "answer": "No. The base is in Slough, and repairs are done at your property."
+      },
+      {
+        "question": "Do you cover places between these towns?",
+        "answer": "It depends where you are. Send the postcode and you will get a clear yes or no."
+      },
+      {
+        "question": "Can a landlord book for a tenant?",
+        "answer": "Yes. Give us the tenant’s contact number and tell us who approves the price."
+      },
+      {
+        "question": "Can you repair several properties in one trip?",
+        "answer": "Often, if they are in the same direction. List the postcodes and faults in one message so the visits can be planned together."
+      }
     ]
   },
   "faqs": {

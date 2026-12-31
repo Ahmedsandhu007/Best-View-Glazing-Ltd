@@ -43,6 +43,16 @@ const bannerFields: FieldSpec[] = [
   { key: "description", label: "Banner intro line", type: "text", required: true, max: 400 },
 ];
 
+/** A content section with its own H2; the body supports sub-headings, lists, tables and links. */
+const contentSectionFields: FieldSpec[] = [
+  { key: "heading", label: "Heading (H2)", type: "string", required: true, max: 140 },
+  { key: "paragraphs", label: "Body (one block per line: a paragraph, \"### Sub-heading\", \"- bullet\", \"1. step\", or a table row \"| a | b |\"; links allowed)", type: "string[]", required: true, max: 1500, longText: true },
+  { key: "image", label: "Photo (optional)", type: "string", format: "image" },
+  { key: "imageAlt", label: "Photo description (alt text)", type: "string", max: 200 },
+  { key: "imageSide", label: "Photo side at desktop width", type: "string", enum: ["right", "left"] },
+  { key: "afterFaqs", label: "Show this section after the questions (closing call to action)", type: "boolean" },
+];
+
 const bannerWithCtaFields: FieldSpec[] = [
   ...bannerFields,
   { key: "ctaTitle", label: "Closing banner title", type: "string", required: true, max: 120 },
@@ -423,8 +433,29 @@ const defs: Omit<Collection, "validate">[] = [
         required: true,
         fields: [
           ...bannerFields,
-          { key: "bodyTitle", label: "Heading of the text block", type: "string", required: true, max: 140 },
-          { key: "paragraphs", label: "Paragraphs", type: "string[]", required: true, max: 1500 },
+          { key: "intro", label: "More paragraphs under the intro line (one per line; links allowed)", type: "string[]", max: 600 },
+          {
+            key: "sections",
+            label: "Content sections, each with its own H2 (the Areas page photo sits beside the first one)",
+            type: "object[]",
+            required: true,
+            itemLabel: "Section",
+            fields: [
+              ...contentSectionFields,
+              { key: "anchor", label: "Address on the page (optional). The footer and the Services menu link to the region addresses, so keep those two", type: "string", format: "slug", max: 60 },
+            ],
+          },
+          { key: "faqsHeading", label: "Heading above the questions", type: "string", required: true, max: 140 },
+          {
+            key: "faqs",
+            label: "Questions and answers (adds FAQ schema)",
+            type: "object[]",
+            itemLabel: "Question",
+            fields: [
+              { key: "question", type: "string", required: true, max: 180 },
+              { key: "answer", type: "text", required: true, max: 1500 },
+            ],
+          },
         ],
       },
       {
@@ -666,14 +697,7 @@ const defs: Omit<Collection, "validate">[] = [
         type: "object[]",
         required: true,
         itemLabel: "Section",
-        fields: [
-          { key: "heading", label: "Heading (H2)", type: "string", required: true, max: 140 },
-          { key: "paragraphs", label: "Body (one block per line: a paragraph, \"### Sub-heading\", \"- bullet\", \"1. step\", or a table row \"| a | b |\"; links allowed)", type: "string[]", required: true, max: 1500, longText: true },
-          { key: "image", label: "Photo (optional)", type: "string", format: "image" },
-          { key: "imageAlt", label: "Photo description (alt text)", type: "string", max: 200 },
-          { key: "imageSide", label: "Photo side at desktop width", type: "string", enum: ["right", "left"] },
-          { key: "afterFaqs", label: "Show this section after the questions (closing call to action)", type: "boolean" },
-        ],
+        fields: contentSectionFields,
       },
       { key: "faults", label: "Common faults we repair (one per line; empty = block hidden)", type: "string[]", max: 120 },
       {
@@ -750,21 +774,21 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "regions",
     label: "Areas we cover",
-    description: "The regions (columns on the Areas page, links in the footer and the Services menu). Since 23 December 2026 the service area is Slough, Windsor, Maidenhead, High Wycombe, Harrow, Wembley and Greenford; the five London regions are kept but switched off (Listed) on the SEO team's instruction. The towns inside each region are edited under Area pages.",
+    description: "The regions (columns on the home page, links in the footer and the Services menu). The Areas page itself is written under Page banners and text. Since 23 December 2026 the service area is Slough, Windsor, Maidenhead, High Wycombe, Harrow, Wembley and Greenford; the five London regions are kept but switched off (Listed) on the SEO team's instruction. The towns inside each region are edited under Area pages.",
     file: "src/content/regions.json",
     mode: "list",
     titleField: "region",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
       { key: "region", label: "Region name", type: "string", required: true, max: 60 },
-      { key: "intro", label: "Intro line (Areas page)", type: "text", required: true, max: 400 },
-      { key: "listed", label: "Listed (shown in the footer, the Services menu and the Areas page; off = its district pages stay live but nothing links to the region)", type: "boolean" },
+      { key: "intro", label: "Intro line (home page)", type: "text", required: true, max: 400 },
+      { key: "listed", label: "Listed (shown in the footer, the Services menu and on the home page; off = its district pages stay live but nothing links to the region)", type: "boolean" },
     ],
   },
   {
     id: "area-pages",
     label: "Area pages",
-    description: "One entry per town or district. It is listed under its region on the Areas page; its own page at /areas/<address> exists only while Publish page is on, and should have its own content first.",
+    description: "One entry per town or district. Its own page at /areas/<address> exists only while Publish page is on, and should have its own content first.",
     file: "src/content/area-pages.json",
     mode: "list",
     titleField: "name",

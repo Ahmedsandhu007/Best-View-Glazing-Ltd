@@ -46,7 +46,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     steps: [
       "Banner title, with the small label above it.",
       "Banner intro line.",
-      "The About and Areas pages also have their body text here; the FAQs page has its closing banner.",
+      "The About page has its body text here, and the Areas page its sections, postcode table and questions; the FAQs page has its closing banner.",
     ],
   },
   images: {
@@ -127,18 +127,18 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
   },
   regions: {
     diagram: "areas",
-    title: "Areas we cover: the regions on the Areas page",
+    title: "Areas we cover: the regions on the home page, in the footer and in the Services menu",
     steps: [
       "Region name: the column heading. Regions outside London are fine.",
-      "Intro: the sentence shown on the Areas page under the region.",
-      "The towns and districts in each column are edited under Area pages, where each has its own Publish page switch.",
+      "Intro: the sentence shown on the home page under the region. The text of the Areas page is edited under the page texts.",
+      "The towns and districts of each region are edited under Area pages, where each has its own Publish page switch.",
     ],
   },
   "area-pages": {
     diagram: "areas",
     title: "Area pages: one entry per town or district",
     steps: [
-      "Name and region put the town in its column on the Areas page.",
+      "Name and region say which region the town belongs to.",
       "Write the page first: H1, intro, content sections with their own H2s, nearby places, questions and answers, photo, SEO title and meta description.",
       "Then switch Publish page on and publish: the page goes live at /areas/<address>, is linked and joins the sitemap. Off = no page and the address redirects to /areas.",
     ],

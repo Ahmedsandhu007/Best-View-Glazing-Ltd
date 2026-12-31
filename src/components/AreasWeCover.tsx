@@ -5,26 +5,23 @@ import { areaGroups } from "@/content/areas";
 import { sections, site } from "@/content/site";
 
 type Props = {
-  /** Show the region descriptions (used on the Areas page and the home page). */
+  /** Show the region descriptions. */
   detailed?: boolean;
-  /** List only the areas that have a published page (home page); the Areas page names every district. */
+  /** List only the areas that have a published page. */
   publishedOnly?: boolean;
-  headingLevel?: "h2" | "h3";
-  showHeading?: boolean;
 };
 
-export function AreasWeCover({ detailed = false, publishedOnly = false, headingLevel = "h3", showHeading = true }: Props) {
-  const RegionHeading = headingLevel;
+export function AreasWeCover({ detailed = false, publishedOnly = false }: Props) {
   const copy = sections.areas;
   const columns = areaGroups.length > 5 ? "lg:grid-cols-3" : "lg:grid-cols-5";
   return (
     <section id="areas" className="section bg-white">
       <div className="container-site">
-        {showHeading && <SectionHeading eyebrow={copy.eyebrow} title={copy.title} intro={copy.description} />}
-        <div className={`grid gap-8 sm:grid-cols-2 ${columns} ${showHeading ? "mt-12" : ""}`}>
+        <SectionHeading eyebrow={copy.eyebrow} title={copy.title} intro={copy.description} />
+        <div className={`mt-12 grid gap-8 sm:grid-cols-2 ${columns}`}>
           {areaGroups.map((group) => (
             <div key={group.slug} id={group.slug} className="border-t-2 border-charcoal pt-5">
-              <RegionHeading className="font-heading text-[1.0625rem] font-semibold text-charcoal">{group.region}</RegionHeading>
+              <h3 className="font-heading text-[1.0625rem] font-semibold text-charcoal">{group.region}</h3>
               {detailed && <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{group.intro}</p>}
               <ul className="mt-4 space-y-2">
                 {(publishedOnly ? group.areas.filter((a) => a.published) : group.areas).map((area) => (

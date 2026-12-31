@@ -6,7 +6,7 @@ export type Region = {
   region: string;
   slug: string;
   intro: string;
-  /** Off = not in the footer, the Services menu, the Areas page or the structured data; its district pages keep working. */
+  /** Off = not in the footer, the Services menu, the home page or the structured data; its district pages keep working. */
   listed?: boolean;
 };
 
@@ -48,7 +48,7 @@ export type AreaGroup = Region & { areas: District[] };
 export const regions = regionsData as Region[];
 const districts = areaPagesData as District[];
 
-/** Listed regions with their districts (in the order of the Area pages list), the shape the Areas page, menu and footer use. */
+/** Listed regions with their districts (in the order of the Area pages list), the shape the home page, menu and footer use. */
 export const areaGroups: AreaGroup[] = regions
   .filter((r) => r.listed !== false)
   .map((r) => ({ ...r, areas: districts.filter((d) => d.regionSlug === r.slug) }));

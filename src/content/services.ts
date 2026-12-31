@@ -1,15 +1,7 @@
 import servicesData from "./services.json";
 import formData from "./form.json";
+import type { PageSection } from "@/components/PageSections";
 
-export type ServiceSection = {
-  heading: string;
-  paragraphs: string[];
-  image?: string;
-  imageAlt?: string;
-  imageSide?: "right" | "left";
-  /** Show this section after the questions and answers (a closing call to action). */
-  afterFaqs?: boolean;
-};
 export type TitledPoint = { title: string; text: string };
 /** "default" follows the site-wide switch under Service page blocks; "on" / "off" override it for this service. */
 export type ServiceBlockMode = "default" | "on" | "off";
@@ -35,7 +27,7 @@ export type Service = {
   /** One-line summary for cards and metadata. */
   summary: string;
   /** Content sections of the service page, each with its own H2. */
-  sections?: ServiceSection[];
+  sections?: PageSection[];
   /** Per-service switches and overrides for the optional blocks. */
   blocks?: ServiceBlocks;
   /** Published area pages linked under "Where we carry out this work" (their slugs). Empty = block hidden. */

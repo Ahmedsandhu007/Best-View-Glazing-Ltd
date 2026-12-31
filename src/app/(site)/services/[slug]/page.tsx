@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
@@ -9,10 +8,9 @@ import { ServiceCard } from "@/components/Services";
 import { QuoteSection } from "@/components/QuoteSection";
 import { HeroQuoteForm } from "@/components/HeroQuoteForm";
 import { StickyContactBar } from "@/components/StickyContactBar";
-import { FaqAccordion } from "@/components/FAQ";
-import { ArticleBody, RichInline } from "@/components/RichText";
+import { ContentSections, OnThisPage, PageFaqs, prepareSections } from "@/components/PageSections";
+import { RichInline } from "@/components/RichText";
 import { JsonLd } from "@/components/JsonLd";
-import { slugify } from "@/lib/cms/limits";
 import { findService, services } from "@/content/services";
 import { publishedAreas } from "@/content/areas";
 import { pages, site, trustPoints } from "@/content/site";
@@ -50,35 +48,11 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const page = resolveServicePage(service);
   const related = services.filter((s) => s.slug !== service.slug).slice(0, 3);
   const title = service.h1?.trim() || `${service.title} in ${site.region}`;
-  const sections = (service.sections ?? [])
-    .filter((s) => s.heading?.trim() || (s.paragraphs ?? []).some((p) => p.trim()))
-    .map((s, i) => ({ ...s, id: s.heading?.trim() ? slugify(s.heading) || `section-${i + 1}` : `section-${i + 1}` }));
+  const sections = prepareSections(service.sections);
   const intro = (service.intro ?? []).filter((p) => p.trim());
   const faqs = (service.faqs ?? []).filter((f) => f.question?.trim() && f.answer?.trim());
-  // "On this page" links, shown when the page is long enough to need them.
-  const toc = sections.length >= 4 ? sections.filter((s) => s.heading?.trim()) : [];
   const mainSections = sections.filter((s) => !s.afterFaqs);
   const closingSections = sections.filter((s) => s.afterFaqs);
-
-  const renderSection = (s: (typeof sections)[number], i: number) => {
-    const hasImage = Boolean(s.image);
-    const imageLeft = s.imageSide === "left";
-    return (
-      <div key={`${s.heading}-${i}`} id={s.id} className={`scroll-mt-24 ${hasImage ? "grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14" : "max-w-3xl"}`}>
-        {hasImage ? (
-          <div className={`relative aspect-[4/3] overflow-hidden rounded-[4px] border border-line bg-ivory lg:col-span-5 ${imageLeft ? "lg:order-first" : "lg:order-last"}`}>
-            <Image src={s.image as string} alt={s.imageAlt ?? ""} fill priority={i === 0} sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
-          </div>
-        ) : null}
-        <div className={hasImage ? "lg:col-span-7" : ""}>
-          {s.heading?.trim() ? <h2 className={h2}>{s.heading}</h2> : null}
-          <div className="[&>p]:text-[1.0625rem] [&>p]:leading-relaxed">
-            <ArticleBody blocks={s.paragraphs ?? []} />
-          </div>
-        </div>
-      </div>
-    );
-  };
   const areas = (service.areaPages ?? []).map((a) => publishedAreas.find((p) => p.slug === a)).filter((a): a is (typeof publishedAreas)[number] => Boolean(a));
   const crumbs = [
     { label: "Our Services", href: "/services" },
@@ -161,21 +135,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       {(mainSections.length > 0 || service.faults.length > 0) && (
         <section className="section bg-white">
           <div className="container-site flex flex-col gap-14">
-            {toc.length > 0 ? (
-              <nav aria-label="On this page" className="max-w-3xl rounded-[4px] border border-line bg-ivory px-5 py-4">
-                <p className="font-heading text-sm font-semibold uppercase tracking-[0.12em] text-teal">On this page</p>
-                <ol className="mt-3 grid gap-x-6 gap-y-1.5 text-[0.9375rem] sm:grid-cols-2">
-                  {toc.map((s) => (
-                    <li key={s.id}>
-                      <a href={`#${s.id}`} className="text-ink underline decoration-line underline-offset-4 hover:text-teal hover:decoration-teal">
-                        {s.heading}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            ) : null}
-            {mainSections.map(renderSection)}
+            <OnThisPage sections={sections} />
+            <ContentSections sections={mainSections} />
 
             {service.faults.length > 0 && (
               <div className="max-w-3xl">
@@ -273,25 +234,13 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </section>
       )}
 
-      {faqs.length > 0 && (
-        <section id="service-faqs" className="section scroll-mt-24 bg-ivory" aria-labelledby="service-faq-heading">
-          <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <p className="eyebrow">Questions</p>
-              <h2 id="service-faq-heading" className={`mt-3 ${h2}`}>
-                {page.faqsHeading}
-              </h2>
-            </div>
-            <div className="lg:col-span-8">
-              <FaqAccordion items={faqs.map((f, i) => ({ slug: `faq-${i}`, question: f.question, answer: f.answer }))} />
-            </div>
-          </div>
-        </section>
-      )}
+      <PageFaqs id="service-faqs" heading={page.faqsHeading} faqs={faqs} />
 
       {closingSections.length > 0 && (
         <section className="section bg-white">
-          <div className="container-site flex flex-col gap-14">{closingSections.map(renderSection)}</div>
+          <div className="container-site flex flex-col gap-14">
+            <ContentSections sections={closingSections} />
+          </div>
         </section>
       )}
 

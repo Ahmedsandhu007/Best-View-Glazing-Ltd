@@ -104,6 +104,7 @@ export const TEXT_LIMITS: Record<string, number> = {
   enabled: 10,
   areaPages: 60,
   faqsHeading: 140,
+  anchor: 60,
   callLabel: 30,
   items: 400,
 };
